@@ -1,0 +1,60 @@
+{% extends "_base.html" %}
+{% block content %}
+<div class="space-y-6">
+  <div class="flex items-center justify-between">
+    <h1 class="text-xl font-semibold">Katalog Beasiswa</h1>
+    <a href="/student/applications/new" class="px-3 py-2 rounded-lg bg-slate-900 text-white text-sm">Buat Pengajuan</a>
+  </div>
+
+  <div class="grid md:grid-cols-3 gap-4">
+    <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+      <h2 class="font-semibold">Jenis Beasiswa</h2>
+      <ul class="mt-3 space-y-2">
+        {% for t in types %}
+          <li class="border rounded-lg p-3">
+            <div class="font-medium">{{ t.name or t.title }}</div>
+            <div class="text-sm text-slate-600 mt-1">{{ t.description or "" }}</div>
+          </li>
+        {% else %}
+          <li class="text-sm text-slate-500">Tidak ada data.</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+      <h2 class="font-semibold">Periode Beasiswa</h2>
+      <ul class="mt-3 space-y-2">
+        {% for p in periods %}
+          <li class="border rounded-lg p-3">
+            <div class="font-medium">{{ p.name }}</div>
+            <div class="text-sm text-slate-600 mt-1">
+              {{ p.start_date or "" }} – {{ p.end_date or "" }}
+            </div>
+          </li>
+        {% else %}
+          <li class="text-sm text-slate-500">Tidak ada data.</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+      <h2 class="font-semibold">Syarat Beasiswa</h2>
+      <ul class="mt-3 space-y-2">
+        {% for r in requirements %}
+          <li class="border rounded-lg p-3 flex items-center justify-between gap-2">
+            <div>
+              <div class="font-medium">{{ r.name }}</div>
+              <div class="text-sm text-slate-600 mt-1">Tipe: {{ r.type or "-" }}</div>
+            </div>
+            <span class="text-xs px-2 py-1 rounded {{ 'bg-emerald-50 text-emerald-700' if r.mandatory else 'bg-slate-100 text-slate-700' }}">
+              {{ "Wajib" if r.mandatory else "Opsional" }}
+            </span>
+          </li>
+        {% else %}
+          <li class="text-sm text-slate-500">Tidak ada data.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

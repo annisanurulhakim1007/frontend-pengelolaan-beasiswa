@@ -1,0 +1,41 @@
+{% extends "_base.html" %}
+{% block content %}
+<div class="max-w-2xl">
+  <div class="flex items-center justify-between">
+    <h1 class="text-xl font-semibold">Upload Dokumen</h1>
+    <a href="/student/applications" class="text-sm underline">Kembali</a>
+  </div>
+
+  <form class="mt-4 bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4"
+        method="post" action="/student/documents/upload" enctype="multipart/form-data">
+    <div class="grid sm:grid-cols-2 gap-4">
+      <div>
+        <label class="text-sm font-medium">Pilih Pengajuan</label>
+        <select name="application_id" class="mt-1 w-full px-3 py-2 border rounded-lg" required>
+          {% for a in apps %}
+            <option value="{{ a.id }}">#{{ a.id }} ({{ a.status }})</option>
+          {% else %}
+            <option value="">Tidak ada pengajuan</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label class="text-sm font-medium">Syarat</label>
+        <select name="requirement_id" class="mt-1 w-full px-3 py-2 border rounded-lg" required>
+          {% for r in requirements %}
+            <option value="{{ r.id }}">{{ r.name }}{% if r.mandatory %} (Wajib){% endif %}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <div>
+      <label class="text-sm font-medium">File</label>
+      <input name="file" type="file" class="mt-1 w-full px-3 py-2 border rounded-lg" required />
+      <p class="text-xs text-slate-500 mt-1">Gunakan PDF/JPG/PNG sesuai ketentuan syarat.</p>
+    </div>
+
+    <button class="px-4 py-2 rounded-lg bg-slate-900 text-white hover:bg-slate-800">Upload</button>
+  </form>
+</div>
+{% endblock %}

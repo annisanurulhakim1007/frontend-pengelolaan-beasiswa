@@ -1,0 +1,12 @@
+{% extends "_base.html" %}
+{% block content %}
+<div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+  <h1 class="text-xl font-semibold">Profil</h1>
+  <dl class="mt-4 grid sm:grid-cols-2 gap-4 text-sm">
+    <div><dt class="text-slate-500">Nama</dt><dd class="font-medium">{{ user.name }}</dd></div>
+    <div><dt class="text-slate-500">Email</dt><dd class="font-medium">{{ user.email }}</dd></div>
+    <div><dt class="text-slate-500">Role</dt><dd class="font-medium">{{ user.role }}</dd></div>
+    <div><dt class="text-slate-500">User ID</dt><dd class="font-medium">{{ user.id }}</dd></div>
+  </dl>
+</div>
+{% endblock %}

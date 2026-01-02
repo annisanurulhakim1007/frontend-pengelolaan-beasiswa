@@ -1,0 +1,50 @@
+{% extends "_base.html" %}
+{% block content %}
+<div class="space-y-4">
+  <div class="flex items-center justify-between">
+    <h1 class="text-xl font-semibold">Review Queue</h1>
+    <a href="/" class="text-sm underline">Kembali</a>
+  </div>
+
+  <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+    <table class="w-full text-sm">
+      <thead class="bg-slate-50 text-slate-700">
+        <tr>
+          <th class="text-left px-4 py-3">ID</th>
+          <th class="text-left px-4 py-3">Mahasiswa</th>
+          <th class="text-left px-4 py-3">Jenis</th>
+          <th class="text-left px-4 py-3">Periode</th>
+          <th class="text-left px-4 py-3">Status</th>
+          <th class="text-left px-4 py-3">Keputusan</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in queue %}
+          <tr class="border-t align-top">
+            <td class="px-4 py-3 font-medium">#{{ a.id }}</td>
+            <td class="px-4 py-3">{{ a.student_id or "-" }}</td>
+            <td class="px-4 py-3">{{ a.scholarship_type_id or "-" }}</td>
+            <td class="px-4 py-3">{{ a.period_id or "-" }}</td>
+            <td class="px-4 py-3"><span class="text-xs px-2 py-1 rounded bg-slate-100">{{ a.status }}</span></td>
+            <td class="px-4 py-3">
+              <form method="post" action="/admin/decide" class="space-y-2">
+                <input type="hidden" name="application_id" value="{{ a.id }}"/>
+                <div class="flex gap-2">
+                  <select name="decision" class="px-2 py-1.5 border rounded-lg text-xs" required>
+                    <option value="APPROVED">LOLOS</option>
+                    <option value="REJECTED">TIDAK LOLOS</option>
+                  </select>
+                  <button class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs">Simpan</button>
+                </div>
+                <input name="reason" class="w-full px-2 py-1.5 border rounded-lg text-xs" placeholder="Catatan (opsional)"/>
+              </form>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td class="px-4 py-6 text-slate-500" colspan="6">Tidak ada pengajuan menunggu review.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

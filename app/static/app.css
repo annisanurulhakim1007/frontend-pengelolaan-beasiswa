@@ -1,0 +1,2 @@
+/* Small extras on top of Tailwind CDN */
+body { font-feature-settings: "ss01" 1, "ss02" 1; }

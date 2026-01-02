@@ -1,0 +1,45 @@
+{% extends "_base.html" %}
+{% block content %}
+<div class="space-y-4">
+  <div class="flex items-center justify-between">
+    <h1 class="text-xl font-semibold">Pengajuan Saya</h1>
+    <div class="flex gap-2">
+      <a href="/student/applications/new" class="px-3 py-2 rounded-lg bg-slate-900 text-white text-sm">Buat Pengajuan</a>
+      <a href="/student/documents/upload" class="px-3 py-2 rounded-lg bg-slate-100 text-slate-800 text-sm">Upload Dokumen</a>
+    </div>
+  </div>
+
+  <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+    <table class="w-full text-sm">
+      <thead class="bg-slate-50 text-slate-700">
+        <tr>
+          <th class="text-left px-4 py-3">ID</th>
+          <th class="text-left px-4 py-3">Jenis</th>
+          <th class="text-left px-4 py-3">Periode</th>
+          <th class="text-left px-4 py-3">Status</th>
+          <th class="text-left px-4 py-3">Dibuat</th>
+          <th class="text-left px-4 py-3">Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in apps %}
+          <tr class="border-t">
+            <td class="px-4 py-3 font-medium">#{{ a.id }}</td>
+            <td class="px-4 py-3">{{ a.scholarship_type_id or a.type_id or "-" }}</td>
+            <td class="px-4 py-3">{{ a.period_id or "-" }}</td>
+            <td class="px-4 py-3">
+              <span class="text-xs px-2 py-1 rounded bg-slate-100">{{ a.status or "-" }}</span>
+            </td>
+            <td class="px-4 py-3 text-slate-600">{{ a.created_at or "" }}</td>
+            <td class="px-4 py-3">
+              <a class="text-slate-900 underline" href="/student/status?application_id={{ a.id }}">Lihat status</a>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td class="px-4 py-6 text-slate-500" colspan="6">Belum ada pengajuan.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

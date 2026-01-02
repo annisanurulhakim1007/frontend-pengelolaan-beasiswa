@@ -1,0 +1,52 @@
+{% extends "_base.html" %}
+{% block content %}
+<div class="space-y-4">
+  <div class="flex items-center justify-between">
+    <h1 class="text-xl font-semibold">Dashboard Metrics</h1>
+    <a href="/" class="text-sm underline">Kembali</a>
+  </div>
+
+  <div class="grid sm:grid-cols-4 gap-4">
+    <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+      <div class="text-xs text-slate-500">Total</div>
+      <div class="text-2xl font-semibold mt-1">{{ metrics.total_applications }}</div>
+    </div>
+    <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+      <div class="text-xs text-slate-500">Pending</div>
+      <div class="text-2xl font-semibold mt-1">{{ metrics.pending }}</div>
+    </div>
+    <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+      <div class="text-xs text-slate-500">Approved</div>
+      <div class="text-2xl font-semibold mt-1">{{ metrics.approved }}</div>
+    </div>
+    <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+      <div class="text-xs text-slate-500">Rejected</div>
+      <div class="text-2xl font-semibold mt-1">{{ metrics.rejected }}</div>
+    </div>
+  </div>
+
+  <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+    <h2 class="font-semibold">Distribusi per Jenis Beasiswa</h2>
+    <div class="mt-3 overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead class="bg-slate-50 text-slate-700">
+          <tr>
+            <th class="text-left px-3 py-2">scholarship_type_id</th>
+            <th class="text-left px-3 py-2">count</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in metrics.by_type or [] %}
+            <tr class="border-t">
+              <td class="px-3 py-2">{{ row.scholarship_type_id }}</td>
+              <td class="px-3 py-2">{{ row.count }}</td>
+            </tr>
+          {% else %}
+            <tr><td class="px-3 py-4 text-slate-500" colspan="2">Tidak ada data.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

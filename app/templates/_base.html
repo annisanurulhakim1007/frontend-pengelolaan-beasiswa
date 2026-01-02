@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ title or "Layanan Beasiswa" }}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body class="bg-slate-50 text-slate-900">
+  {% include "components/topbar.html" %}
+  <main class="max-w-6xl mx-auto px-4 py-6">
+    {% include "components/flashes.html" %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

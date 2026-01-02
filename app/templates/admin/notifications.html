@@ -1,0 +1,23 @@
+{% extends "_base.html" %}
+{% block content %}
+<div class="space-y-4">
+  <div class="flex items-center justify-between">
+    <h1 class="text-xl font-semibold">Notifikasi Admin</h1>
+    <a href="/" class="text-sm underline">Kembali</a>
+  </div>
+
+  <div class="space-y-2">
+    {% for n in notifications %}
+      <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+        <div class="flex items-center justify-between gap-3">
+          <h2 class="font-semibold text-sm">{{ n.title }}</h2>
+          <span class="text-xs text-slate-500">{{ n.created_at }}</span>
+        </div>
+        <p class="text-sm text-slate-700 mt-2">{{ n.body }}</p>
+      </div>
+    {% else %}
+      <div class="text-sm text-slate-500">Tidak ada notifikasi.</div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

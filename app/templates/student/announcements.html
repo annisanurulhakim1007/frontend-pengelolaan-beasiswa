@@ -1,0 +1,17 @@
+{% extends "_base.html" %}
+{% block content %}
+<div class="space-y-4">
+  <h1 class="text-xl font-semibold">Pengumuman</h1>
+  <div class="grid md:grid-cols-2 gap-4">
+    {% for a in announcements %}
+      <article class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+        <h2 class="font-semibold">{{ a.title }}</h2>
+        <div class="text-xs text-slate-500 mt-1">Periode: {{ a.period_id }} • {{ a.created_at }}</div>
+        <p class="text-sm text-slate-700 mt-3 whitespace-pre-line">{{ a.content }}</p>
+      </article>
+    {% else %}
+      <div class="text-sm text-slate-500">Belum ada pengumuman.</div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

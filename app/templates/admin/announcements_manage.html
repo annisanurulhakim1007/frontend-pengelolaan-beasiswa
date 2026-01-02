@@ -1,0 +1,53 @@
+{% extends "_base.html" %}
+{% block content %}
+<div class="space-y-4">
+  <div class="flex items-center justify-between">
+    <h1 class="text-xl font-semibold">Kelola Pengumuman</h1>
+    <a href="/" class="text-sm underline">Kembali</a>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-4">
+    <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+      <h2 class="font-semibold">Buat Pengumuman</h2>
+      <form class="mt-4 space-y-3" method="post" action="/admin/announcements">
+        <div>
+          <label class="text-sm font-medium">Judul</label>
+          <input name="title" class="mt-1 w-full px-3 py-2 border rounded-lg" required />
+        </div>
+        <div>
+          <label class="text-sm font-medium">Periode</label>
+          <select name="period_id" class="mt-1 w-full px-3 py-2 border rounded-lg" required>
+            {% for p in periods %}
+              <option value="{{ p.id }}">{{ p.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label class="text-sm font-medium">Konten</label>
+          <textarea name="content" class="mt-1 w-full px-3 py-2 border rounded-lg" rows="5"></textarea>
+        </div>
+        <button class="px-4 py-2 rounded-lg bg-slate-900 text-white hover:bg-slate-800">Publish</button>
+      </form>
+    </div>
+
+    <div class="space-y-3">
+      {% for a in announcements %}
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h2 class="font-semibold">{{ a.title }}</h2>
+              <div class="text-xs text-slate-500 mt-1">Periode: {{ a.period_id }} • {{ a.created_at }}</div>
+            </div>
+            <form method="post" action="/admin/announcements/{{ a.id }}/delete">
+              <button class="text-xs px-3 py-1.5 rounded bg-rose-600 text-white">Hapus</button>
+            </form>
+          </div>
+          <p class="text-sm text-slate-700 mt-3 whitespace-pre-line">{{ a.content }}</p>
+        </div>
+      {% else %}
+        <div class="text-sm text-slate-500">Belum ada pengumuman.</div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

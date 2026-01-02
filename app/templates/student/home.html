@@ -1,0 +1,33 @@
+{% extends "_base.html" %}
+{% block content %}
+<div class="grid md:grid-cols-3 gap-4">
+  <div class="md:col-span-2 space-y-4">
+    <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+      <h1 class="text-xl font-semibold">Dashboard Mahasiswa</h1>
+      <p class="text-slate-600 mt-1 text-sm">
+        Semua fitur inti mahasiswa ada di sini: lihat katalog beasiswa, buat pengajuan, upload dokumen, cek status, notifikasi.
+      </p>
+      <div class="mt-4 flex flex-wrap gap-2">
+        <a href="/student/catalog" class="px-3 py-2 rounded-lg bg-slate-900 text-white text-sm">Katalog Beasiswa</a>
+        <a href="/student/applications" class="px-3 py-2 rounded-lg bg-slate-100 text-slate-800 text-sm">Pengajuan Saya</a>
+        <a href="/student/applications/new" class="px-3 py-2 rounded-lg bg-slate-100 text-slate-800 text-sm">Buat Pengajuan</a>
+        <a href="/student/documents/upload" class="px-3 py-2 rounded-lg bg-slate-100 text-slate-800 text-sm">Upload Dokumen</a>
+        <a href="/student/status" class="px-3 py-2 rounded-lg bg-slate-100 text-slate-800 text-sm">Status</a>
+        <a href="/student/notifications" class="px-3 py-2 rounded-lg bg-slate-100 text-slate-800 text-sm">Notifikasi</a>
+        <a href="/student/announcements" class="px-3 py-2 rounded-lg bg-slate-100 text-slate-800 text-sm">Pengumuman</a>
+        <a href="/student/profile" class="px-3 py-2 rounded-lg bg-slate-100 text-slate-800 text-sm">Profil</a>
+      </div>
+    </div>
+  </div>
+  <div class="space-y-4">
+    <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+      <h2 class="font-semibold">Tips cepat</h2>
+      <ul class="mt-2 text-sm text-slate-600 list-disc pl-4 space-y-1">
+        <li>Kalau backend belum siap, set <code>API_BASE_URL=mock</code> di .env.</li>
+        <li>Kalau endpoint beda, edit di <code>app/services/endpoints.py</code>.</li>
+        <li>Token disimpan di cookie session (server-side), bukan di JS.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

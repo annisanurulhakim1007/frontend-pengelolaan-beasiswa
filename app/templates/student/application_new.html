@@ -1,0 +1,37 @@
+{% extends "_base.html" %}
+{% block content %}
+<div class="max-w-2xl">
+  <div class="flex items-center justify-between">
+    <h1 class="text-xl font-semibold">Buat Pengajuan</h1>
+    <a href="/student/applications" class="text-sm underline">Kembali</a>
+  </div>
+
+  <form class="mt-4 bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4" method="post" action="/student/applications/new">
+    <div class="grid sm:grid-cols-2 gap-4">
+      <div>
+        <label class="text-sm font-medium">Jenis Beasiswa</label>
+        <select name="scholarship_type_id" class="mt-1 w-full px-3 py-2 border rounded-lg" required>
+          {% for t in types %}
+            <option value="{{ t.id }}">{{ t.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label class="text-sm font-medium">Periode</label>
+        <select name="period_id" class="mt-1 w-full px-3 py-2 border rounded-lg" required>
+          {% for p in periods %}
+            <option value="{{ p.id }}">{{ p.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <div>
+      <label class="text-sm font-medium">Catatan (opsional)</label>
+      <textarea name="notes" class="mt-1 w-full px-3 py-2 border rounded-lg" rows="4" placeholder="Tulis catatan singkat..."></textarea>
+    </div>
+
+    <button class="px-4 py-2 rounded-lg bg-slate-900 text-white hover:bg-slate-800">Kirim Pengajuan</button>
+  </form>
+</div>
+{% endblock %}
